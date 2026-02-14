@@ -1,0 +1,2261 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
+  color: #1a202c;
+  line-height: 1.6;
+}
+
+/* Force navbar to always stay visible (patient dashboard issue fix) */
+.app-navbar-fixed {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Force bottom navigation to remain visible */
+.app-bottomnav-fixed {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  transform: none !important;
+  opacity: 1 !important;
+  z-index: 9999 !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+}
+body.app-has-bottomnav { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+/* Pharmacy structured table */
+table.pharmacy-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+table.pharmacy-table thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #334155;
+  font-weight: 600;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+table.pharmacy-table tbody td {
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #f1f5f9;
+  padding: 8px 14px;
+  background: #ffffff;
+}
+table.pharmacy-table tbody tr:last-child td { border-bottom: none; }
+table.pharmacy-table tbody td:last-child { border-right: none; }
+table.pharmacy-table tbody tr:hover td { background: #f8fafc; }
+table.pharmacy-table tbody tr:nth-child(even) td { background: #fcfdfe; }
+table.pharmacy-table tbody tr:nth-child(even):hover td { background: #f1f5f9; }
+
+/* Inline editable inputs inside pharmacy table */
+.input-like {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #1e293b;
+  width: 100%;
+}
+.input-like:focus {
+  outline: 2px solid #2563eb33;
+  border-color: #2563eb;
+}
+.input-like::-webkit-outer-spin-button,
+.input-like::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* CSS Variables for Theme Colors */
+:root {
+  /* Helio Brand (Blue) */
+  --primary-color: #2563eb; /* blue-600 */
+  --primary-dark: #1e40af; /* blue-800 */
+  --primary-light: #dbeafe; /* blue-100 */
+  --secondary-color: #0ea5e9; /* sky-500 */
+  --accent-color: #7c3aed; /* violet-600 */
+  --error-color: #ef4444;   /* red-500 */
+  --warning-color: #f59e0b; /* amber-500 */
+  --success-color: #22c55e; /* emerald-500 */
+  --success-dark: #16a34a;  /* emerald-600 */
+  --info-color: #0284c7;    /* sky-600 */
+  
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --text-muted: #718096;
+  
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #edf2f7;
+  
+  --border-color: #e2e8f0;
+  --border-light: #f1f5f9;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+/* Reusable Buttons and Cards (no Tailwind required) */
+.card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 16px;
+}
+.card + .card { margin-top: 16px; }
+.card .section-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.btn:disabled { cursor: not-allowed; }
+
+.btn-blue {
+  background: var(--primary-color);
+  color: #fff;
+  border: 1px solid var(--primary-color);
+  padding: 10px 16px;
+}
+.btn-blue:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+.btn-blue:disabled { background: #e5e7eb; border-color: #e5e7eb; color: #9ca3af; }
+
+/* Solid Green Button (Accept) */
+.btn-green {
+  background: var(--success-color);
+  color: #fff;
+  border: 1px solid var(--success-color);
+  padding: 12px 16px;
+}
+.btn-green:hover { background: var(--success-dark); border-color: var(--success-dark); }
+.btn-green:disabled { background: #e5e7eb; border-color: #e5e7eb; color: #9ca3af; }
+
+/* Full width helper for stacked actions */
+.btn-block { width: 100%; display: inline-flex; }
+
+/* Status text helpers (for pages not using Tailwind) */
+.status-green { color: var(--success-dark); font-weight: 700; }
+.status-blue { color: var(--primary-color); font-weight: 700; }
+
+/* Clean Search Input */
+.search-input {
+  width: 100%;
+  height: 3rem;
+  padding: 0 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Medicine Table Card */
+.medicine-table-card {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  border: 1px solid #f3f4f6;
+}
+
+.medicine-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.medicine-table thead th {
+  background: #f8fafc;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.medicine-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.medicine-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+.medicine-table tbody tr:hover {
+  background: #f3f4f6;
+}
+
+.medicine-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Blue Add Button */
+.btn-add {
+  background: #3b82f6;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-add:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.btn-add:disabled {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Green Approve Button for Prescription Requests */
+.btn-approve {
+  background: #22c55e;
+  color: #ffffff;
+  border: 1px solid #22c55e;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+.btn-approve:hover {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+.btn-approve:disabled {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Blue Add Medicine Button */
+.btn-add-medicine {
+  background: #3b82f6;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-add-medicine:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.btn-add-medicine:disabled {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Blue Action Buttons for Inventory */
+.inventory-action-btn {
+  color: #3b82f6;
+  transition: color 0.2s ease;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+.inventory-action-btn:hover {
+  color: #1d4ed8;
+}
+
+/* Inventory Header with Right-Aligned Add Button */
+.inventory-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.inventory-header .add-medicine-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .inventory-header .add-medicine-container {
+    position: static;
+    margin-top: 1rem;
+  }
+}
+
+/* Info Icon Button */
+.info-icon-btn {
+  color: white;
+  background: #3b82f6;
+  border: 2px solid #3b82f6;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: monospace;
+}
+.info-icon-btn:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: scale(1.05);
+}
+
+/* Positioning utilities for top-right action area (no Tailwind required) */
+.hero-header {
+  position: relative;
+}
+
+.top-right-actions {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+/* Left-side header actions */
+.top-left-actions {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+/* Static back button bar (replaces floating variant when component updated) */
+.back-button-bar {
+  width: 100%;
+  background: #ffffff;
+  padding: 10px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative; /* stays in normal flow */
+}
+
+/* Generic status badges (shared) */
+.status-badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.5px; text-transform:uppercase; line-height:1; }
+.status-pending { background:#fef3c7; color:#92400e; border:1px solid #fde68a; }
+.status-approved { background:#d1fae5; color:#065f46; border:1px solid #a7f3d0; }
+.status-rejected { background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; }
+
+.back-button-bar .btn-blue {
+  box-shadow: none;
+}
+
+@media (max-width: 640px) {
+  .back-button-bar {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .back-button-bar .btn-blue {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile responsive back button */
+@media (max-width: 768px) {
+  .top-left-actions {
+    top: 16px;
+    left: 12px;
+    position: fixed;
+    z-index: 1000;
+  }
+  
+  .btn-blue {
+    padding: 8px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+}
+
+@media (max-width: 480px) {
+  .top-left-actions {
+    top: 12px;
+    left: 8px;
+  }
+  
+  .btn-blue {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Static page header with back button */
+.page-header-with-back {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@media (max-width: 640px) {
+  .page-header-with-back {
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  
+  .page-header-with-back h1 {
+    font-size: 1.25rem;
+  }
+  
+  .page-header-with-back .btn-blue {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Solid blue button */
+.btn-blue {
+  background: #3b82f6;
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.05s ease;
+}
+.btn-blue:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+.btn-blue:active {
+  transform: translateY(1px);
+}
+
+/* --- Prescription Image Request Card --- */
+.rx-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  padding: 16px;
+}
+
+.rx-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.rx-card-title {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  color: #111827; /* gray-900 */
+}
+
+/* Doctor profile name row adjustments */
+.doctor-name-row { align-items: center; }
+.doctor-name-row .specialty-badge { margin-left: 14px; }
+@media (max-width:640px){
+  .doctor-name-row .specialty-badge { margin-left: 10px; margin-top:4px; }
+}
+
+/* ================= Pharmacy Bottom Navigation Overrides ================= */
+/* Make inactive pharmacy icons appear like main app: simple purple icon, no white tile */
+nav[aria-label="Pharmacy navigation"] a > div:first-child {
+  background: transparent !important;
+  /* Match patient nav inactive ring */
+  box-shadow: inset 0 0 0 1px rgba(124,58,237,0.15) !important;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+/* Active state keeps blue pill */
+nav[aria-label="Pharmacy navigation"] a[aria-current="page"] > div:first-child {
+  background: #2563eb !important;
+  box-shadow: 0 6px 14px rgba(37,99,235,0.25) !important;
+}
+/* Smooth hover feedback (optional subtle scale) */
+nav[aria-label="Pharmacy navigation"] a:not([aria-current="page"]) > div:first-child:hover {
+  transform: translateY(-2px);
+  /* Emphasize ring on hover similar to patient nav feel */
+  box-shadow: inset 0 0 0 1px rgba(124,58,237,0.35), 0 4px 8px rgba(124,58,237,0.15) !important;
+}
+
+.rx-card-meta {
+  font-size: 0.875rem;
+  color: #6b7280; /* gray-500/600 */
+}
+
+.rx-image-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb; /* gray-50 */
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rx-card-footer {
+  border-top: 1px solid #e5e7eb;
+  margin-top: 16px;
+  padding-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Quantity Control Buttons */
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #3b82f6;
+  color: #3b82f6;
+  transform: translateY(-1px);
+}
+
+.qty-btn:active:not(:disabled) {
+  transform: translateY(0);
+  background: #e5e7eb;
+}
+
+.qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #f9fafb;
+  color: #9ca3af;
+}
+
+.qty-display {
+  min-width: 2.5rem;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  padding: 0 8px;
+}
+
+.remove-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.remove-btn:hover {
+  background: #fecaca;
+  border-color: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(220, 38, 38, 0.15);
+}
+
+.remove-btn:active {
+  transform: translateY(0);
+  background: #fca5a5;
+}
+
+/* Form Inputs inside rx-card blocks */
+.rx-card input[type="text"],
+.rx-card input[type="email"],
+.rx-card input[type="tel"],
+.rx-card input[type="number"],
+.rx-card input[type="search"],
+.rx-card textarea,
+.rx-card select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db; /* gray-300 */
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  background: #fff;
+  color: #111827; /* gray-900 */
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.rx-card textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.rx-card input::placeholder,
+.rx-card textarea::placeholder {
+  color: #9ca3af; /* gray-400 */
+}
+
+/* Table borders and styling */
+.rx-card table {
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+}
+
+.rx-card th,
+.rx-card td {
+  border: 1px solid #e5e7eb;
+  padding: 12px 8px;
+}
+
+.rx-card th {
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 2px solid #d1d5db;
+}
+
+.rx-card tbody tr:hover {
+  background: #f0f9ff !important;
+}
+
+/* Mobile responsive table styles */
+@media (max-width: 640px) {
+  .rx-card table {
+    font-size: 12px;
+  }
+  
+  .rx-card th,
+  .rx-card td {
+    padding: 8px 4px !important;
+    border: 1px solid #e5e7eb;
+  }
+  
+  .rx-card th {
+    font-size: 11px;
+  }
+  
+  .rx-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .rx-card-title {
+    font-size: 1rem;
+  }
+  
+  .rx-card-meta {
+    font-size: 0.75rem;
+  }
+}
+
+.rx-card input:focus,
+.rx-card textarea:focus,
+.rx-card select:focus {
+  border-color: #3b82f6; /* blue-500 */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.rx-card .grid > div > input,
+.rx-card .grid > div > textarea,
+.rx-card .grid > input,
+.rx-card .grid > textarea {
+  margin-top: 2px;
+}
+
+.rx-card input[type=number]::-webkit-outer-spin-button,
+.rx-card input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+.rx-card input[type=number] {
+  appearance: textfield;
+  -webkit-appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* Emergency Request Card */
+.emergency-request-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f3f4f6;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.emergency-request-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .emergency-request-card .card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .emergency-request-card .status-badge {
+    align-self: flex-end;
+    margin-top: 0.5rem;
+  }
+}
+
+.emergency-request-card .card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.emergency-request-card .card-date {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.emergency-request-card .status-badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.emergency-request-card .status-pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.emergency-request-card .status-accepted {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.emergency-request-card .patient-info {
+  margin: 1rem 0;
+}
+
+.emergency-request-card .patient-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.emergency-request-card .patient-id {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.emergency-request-card .medicines-list {
+  margin-top: 1rem;
+}
+
+.emergency-request-card .medicines-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.emergency-request-card .medicines-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.emergency-request-card .medicines-list li {
+  padding: 0.25rem 0;
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+.emergency-request-card .medicines-list li:before {
+  content: "•";
+  color: #3b82f6;
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.btn-outline-blue {
+  background: #fff;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  padding: 8px 14px;
+}
+.btn-outline-blue:hover { background: var(--primary-light); }
+
+/* Enhanced Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.8); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Animation Classes */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 10s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Focus styles for accessibility */
+:where(a, button, input, select, textarea, [role="button"]) :focus-visible,
+:where(a, button, input, select, textarea, [role="button"])::focus-visible,
+:where(a, button, input, select, textarea, [role="button"]) :focus {
+  outline: none;
+}
+:where(a, button, input, select, textarea, [role="button"]).focus-ring,
+:where(a, button, input, select, textarea, [role="button"]):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary-color) 30%, transparent);
+  border-color: var(--primary-color);
+}
+
+/* Global Utility Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Full-width, flush-left variant for pages needing zero horizontal padding */
+.container-left-flush {
+  width: 100%;
+  max-width: none;
+  margin: 0; /* eliminate auto-centering */
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Success (green) action buttons */
+.btn-success {
+  background-color: var(--success-color);
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: var(--success-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #1976D2;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Outline variant for success color */
+.btn-outline-success {
+  background-color: transparent;
+  border: 2px solid var(--success-color);
+  color: var(--success-color);
+}
+
+.btn-outline-success:hover:not(:disabled) {
+  background-color: var(--success-color);
+  color: #ffffff;
+}
+
+/* Danger outline button (red) */
+.btn-outline-danger {
+  background-color: transparent;
+  border: 2px solid var(--error-color);
+  color: var(--error-color);
+}
+
+.btn-outline-danger:hover:not(:disabled) {
+  background-color: var(--error-color);
+  color: #ffffff;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+/* Dedicated filled blue pill button for prominent actions */
+.my-appointments-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px; /* pill */
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.my-appointments-btn:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.my-appointments-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary-color) 35%, transparent);
+}
+
+/* Emergency button styling - highlighted in red */
+.emergency-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dc2626; /* red-600 */
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px; /* pill */
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.emergency-btn:hover {
+  background-color: #b91c1c; /* red-700 */
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.emergency-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, #dc2626 35%, transparent);
+}
+
+/* Compact pill variant for tighter mobile buttons */
+.pill-compact {
+  padding: 0.55rem 1.05rem !important;
+  font-size: 0.78rem !important;
+  line-height: 1.1;
+  min-height: 38px;
+}
+
+/* Responsive actions container for prescriptions page */
+.rx-actions { flex-wrap: wrap; }
+@media (max-width: 640px){
+  .rx-actions { justify-content: stretch; gap: 10px; }
+  .rx-actions > button { flex:1 1 calc(33.33% - 10px); min-width:0; }
+}
+@media (max-width: 480px){
+  /* Mobile layout: all buttons same width, centered */
+  .rx-actions { display:flex; flex-direction:column; align-items:center; width:100%; }
+  .rx-actions > button { width:70%; max-width:300px; }
+  .rx-actions > button + button { margin-top:10px; }
+  .pill-compact { font-size: 0.75rem !important; padding: 0.5rem 0.9rem !important; min-height:36px; }
+}
+
+/* Medicine dropdown styling */
+.medicine-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: #dc2626 #f3f4f6;
+}
+
+.medicine-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.medicine-dropdown::-webkit-scrollbar-track {
+  background: #f3f4f6;
+  border-radius: 3px;
+}
+
+.medicine-dropdown::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border-radius: 3px;
+}
+
+.medicine-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+.card {
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease-in-out;
+}
+
+.card-elevated {
+  background-color: var(--bg-primary);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease-in-out;
+  background-color: var(--bg-primary);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+/* Input group with leading icon */
+.input-group {
+  position: relative;
+}
+.input-group .input-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+.input-group .input.has-icon {
+  padding-left: 2.5rem;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-error {
+  color: var(--error-color);
+}
+
+.text-success {
+  color: var(--success-color);
+}
+
+.text-warning {
+  color: var(--warning-color);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+/* Analytics table styling to match doctor analytics design */
+.analytics-table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  font-size: 14px;
+}
+.analytics-table thead th {
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.analytics-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: middle;
+}
+.analytics-table tbody tr:last-child td { border-bottom: none; }
+
+/* Refined layout to match reference: narrow centered table with outer rounded border */
+.analytics-table-container{
+  display:flex;
+  justify-content:center;
+}
+.analytics-table-wrapper{
+  width: 540px; /* narrow, centered column like reference */
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.analytics-table thead th{ background: #fbfdff; }
+.analytics-table thead th:first-child{ width: 14%; }
+.analytics-table thead th:nth-child(2){ width: 28%; }
+.analytics-table thead th:nth-child(3){ width: 30%; }
+.analytics-table thead th:nth-child(4){ width: 14%; }
+.analytics-table thead th:nth-child(5){ width: 14%; }
+.analytics-table tbody td{ border-left: 1px solid rgba(0,0,0,0.03); }
+.analytics-table tbody td:first-child{ border-left: none; }
+
+/* Slightly darker header bottom border to match reference */
+.analytics-table thead th{ border-bottom: 2px solid rgba(12,74,110,0.12); }
+
+/* Status label colors per spec: yellow font for Checked-in, blue for In Progress, green for Completed */
+.status-label{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:9999px;
+  font-weight:600;
+  font-size:12px;
+}
+.status-checkedin{ color: var(--warning-color); background: transparent; }
+.status-inprogress{ color: var(--info-color); background: transparent; }
+.status-completed{ color: var(--success-color); background: transparent; }
+
+/* Ensure table container looks professional and centered */
+.col-hover-parent tr:hover{ background: rgba(37,99,235,0.03); }
+
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+/* Mobile centering helpers: account for a fixed bottom nav (assumed 64px) */
+.page-centered-mobile {
+  /* default fallback, overridden at small viewports */
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .page-centered-mobile {
+    min-height: calc(100vh - 64px); /* leave space for a fixed bottom nav */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .mobile-center-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+/* Strong green highlight for appointment details */
+.appointment-confirm-green {
+  background: var(--success-color); /* solid green */
+  box-shadow: 0 12px 30px rgba(16,185,129,0.18);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.appointment-confirm-green h3 {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.appointment-confirm-green .muted {
+  color: rgba(255,255,255,0.9);
+}
+
+.appointment-confirm-green .label {
+  color: rgba(255,255,255,0.95);
+  font-weight: 600;
+}
+
+/* Toast styles */
+.confirmation-toast {
+  background: var(--success-color);
+  color: white;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(16,185,129,0.25);
+  font-weight: 600;
+}
+
+/* --- Helio Login Page Polish --- */
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-light);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  padding: 1.25rem;
+}
+
+.hero-title {
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.hero-subtitle {
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.role-list { margin-bottom: 1rem; }
+
+.role-btn {
+  width: 100%;
+  color: #ffffff;
+  border: none;
+  border-radius: 1rem;
+  padding: 1rem 1.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+}
+
+.role-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); filter: brightness(1.02); }
+.role-btn:active { transform: scale(0.985); }
+
+.role-btn .left { display: inline-flex; align-items: center; gap: .75rem; }
+.icon-badge {
+  width: 44px; height: 44px;
+  border-radius: .9rem;
+  background: rgba(255,255,255,.25);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
+}
+.role-label { font-size: 1.1rem; letter-spacing: .2px; text-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.chev { opacity: .95; color: #fff; }
+
+/* Gradient variants */
+.role-patient { background: linear-gradient(90deg, #f43f5e 0%, #fb923c 100%); }
+.role-doctor { background: linear-gradient(90deg, #38bdf8 0%, #06b6d4 100%); }
+.role-pharmacist { background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%); }
+
+.demo-card h3 { font-weight: 800; text-align: center; color: var(--text-primary); margin-bottom: .75rem; }
+.demo-row {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem;
+  padding: .75rem; border: 1px solid var(--border-color); border-radius: .75rem;
+  background: #f8fafc;
+}
+.demo-left { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--text-primary); }
+.demo-right { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; color: #111827; }
+
+.rounded {
+  border-radius: var(--radius);
+}
+
+.rounded-lg {
+  border-radius: var(--radius-lg);
+}
+
+.shadow {
+  box-shadow: var(--shadow);
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Responsive breakpoints */
+@media (min-width: 640px) {
+  .sm\\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .sm\\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .md\\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .md\\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .md\\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Inventory table: strong grid lines for readability on mobile */
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse; /* ensures single lines */
+  font-size: 0.9rem; /* slightly smaller than body */
+}
+.inventory-table th,
+.inventory-table td {
+  border: 1px solid var(--border-color); /* visible grid lines */
+}
+.inventory-table thead th {
+  background-color: var(--bg-secondary);
+}
+/* Keep header visible while scrolling */
+.sticky-header thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Numeric alignment: use tabular figures so digits align */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prevent wrapping for compact columns */
+.nowrap {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .inventory-table th,
+  .inventory-table td {
+    padding: 0.45rem 0.5rem; /* tighter for small screens */
+  }
+  .inventory-table { font-size: 0.82rem; }
+  .inventory-table thead th { font-size: 0.88rem; }
+  .inventory-table td { vertical-align: middle; }
+  .inventory-table td:first-child { vertical-align: top; }
+}
+
+/* Narrow phones (≤430px) fine-tuning */
+@media (max-width: 430px) {
+  .inventory-table { font-size: 0.8rem; }
+  .inventory-table th,
+  .inventory-table td { padding: 0.4rem 0.45rem; }
+}
+
+/* Mobile-first stacked table layout for small screens */
+@media (max-width: 380px) {
+  /* Hide table header and turn rows into cards */
+  .inventory-table thead {
+    display: none;
+  }
+  .inventory-table,
+  .inventory-table tbody,
+  .inventory-table tr,
+  .inventory-table td {
+    display: block;
+    width: 100%;
+  }
+  .inventory-table {
+    border: 0;
+  }
+  .inventory-table tr {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-sm);
+    margin: 0 0 0.75rem 0;
+    overflow: hidden;
+  }
+  /* Each cell becomes a two-column grid: label and value */
+  .inventory-table td {
+    border: 0;
+    padding: 0.75rem 1rem;
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .inventory-table td + td {
+    border-top: 1px solid var(--border-light);
+  }
+  .inventory-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .inventory-table td:first-child {
+    padding-top: 1rem;
+  }
+  .inventory-table td:last-child {
+    padding-bottom: 1rem;
+  }
+  /* Allow wrapping of content that previously used .nowrap */
+  .inventory-table .nowrap {
+    white-space: normal;
+  }
+}
+
+/* Utility: fixed table layout so colgroup widths are respected */
+.table-fixed {
+  table-layout: fixed;
+}
+/* Default column widths (desktop/tablet) */
+.inventory-table col.col-name { width: 46%; }
+.inventory-table col.col-id { width: 16%; }
+.inventory-table col.col-stock { width: 18%; }
+.inventory-table col.col-expiry { width: 20%; }
+
+/* Doctor availability table column widths */
+.inventory-table col.col-doctor-name { width: 48%; }
+.inventory-table col.col-timing { width: 27%; }
+.inventory-table col.col-book { width: 25%; }
+
+/* Mobile widths: give more space to expiry */
+@media (max-width: 480px) {
+  .inventory-table col.col-name { width: 47%; }
+  .inventory-table col.col-id { width: 13%; }
+  .inventory-table col.col-stock { width: 14%; }
+  .inventory-table col.col-expiry { width: 26%; }
+  
+  /* Doctor table mobile widths */
+  .inventory-table col.col-doctor-name { width: 52%; }
+  .inventory-table col.col-timing { width: 23%; }
+  .inventory-table col.col-book { width: 25%; }
+
+  /* Ensure Book button has stable width on small screens */
+  .book-btn { min-width: 68px; }
+}
+
+/* Availability icon styles */
+.availability-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  line-height: 1;
+  margin-top: 2px;
+}
+.availability-dot.available {
+  background-color: #dcfce7; /* green-100 */
+  color: #166534; /* green-800 */
+  border: 1px solid #bbf7d0; /* green-200 */
+}
+.availability-dot.busy {
+  background-color: #fee2e2; /* red-100 */
+  color: #991b1b; /* red-800 */
+  border: 1px solid #fecaca; /* red-200 */
+}
+
+/* Compact doctor table spacing */
+.doctor-table td, .doctor-table th {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+.doctor-table th { font-size: 0.9rem; }
+.doctor-table td { font-size: 0.92rem; }
+.doctor-table .book-text { display: inline-block; min-width: 70px; text-align: center; }
+
+/* Reset button visuals to look like plain text for the Book action */
+.link-reset {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.link-reset:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary-color) 30%, transparent);
+  border-radius: 0.25rem;
+}
+
+/* Search input with clear button */
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper .input {
+  padding-right: 2.25rem; /* room for clear button */
+}
+.input-clear-btn {
+  position: absolute;
+  right: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  padding: 0.25rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+.input-clear-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+@media (min-width: 1024px) {
+  .lg\\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .lg\\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Loading animation */
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stock status indicators */
+.stock-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.stock-indicator.in-stock {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.stock-indicator.low-stock {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.stock-indicator.out-of-stock {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Rating stars */
+.rating {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.star {
+  color: #fbbf24;
+  font-size: 1rem;
+}
+
+.star.empty {
+  color: #d1d5db;
+}
+
+/* Notification styles */
+.notification {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius);
+  color: white;
+  font-weight: 500;
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+}
+
+.notification.success {
+  background-color: var(--success-color);
+}
+
+.notification.error {
+  background-color: var(--error-color);
+}
+
+.notification.warning {
+  background-color: var(--warning-color);
+}
+
+.notification.info {
+  background-color: var(--info-color);
+}
+
+/* Medicines table specific tweaks */
+.expiry-date {
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .expiry-date { font-size: 0.78rem; }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Modal Animation Keyframes */
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalDisappear {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+  }
+}
+
+/* Modal Animation Classes */
+.animate-modal-appear {
+  animation: modalAppear 300ms ease-in-out forwards;
+}
+
+.animate-modal-disappear {
+  animation: modalDisappear 300ms ease-in-out forwards;
+}
+
+/* Modal Overlay + Card Utilities (no Tailwind runtime required) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000; /* above tables/cards */
+}
+
+.modal-card {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+  max-width: 28rem; /* ~448px */
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+}
+
+.modal-card .modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+
+.modal-card .modal-body {
+  padding: 0 1.5rem 1.25rem;
+}
+
+.modal-card .modal-footer {
+  border-top: 1px solid var(--border-light);
+  padding: 1rem 1.5rem;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: 0;
+  color: #9ca3af; /* gray-400 */
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-close-btn:hover { color: #4b5563; } /* gray-600 */
+
+.clickable-name {
+  color: var(--primary-color);
+  cursor: pointer;
+}
+.clickable-name:hover { color: var(--primary-dark); }
+
+/* ======================================================
+   Strong Medical Data Table (thick grid, dense mode)
+   Apply class: table-grid-strong to any table element
+   Features:
+     - 1.5px grid lines
+     - Dense padding
+     - Zebra stripes + row hover
+     - Optional column hover highlight (wrap table in .col-hover-parent)
+====================================================== */
+.table-grid-strong {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem; /* compact base */
+  line-height: 1.25;
+  border: 1.5px solid #475569; /* slate-600 outer border */
+  background: #ffffff;
+}
+.table-grid-strong thead th {
+  background: #f1f5f9; /* slate-100 */
+  color: #0f172a; /* slate-900 */
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  padding: 6px 8px;
+  border: 1.5px solid #475569;
+  position: sticky; /* helps if container scrolls */
+  top: 0;
+  z-index: 1;
+}
+.table-grid-strong td {
+  border: 1.5px solid #475569;
+  padding: 5px 8px;
+  vertical-align: top;
+  color: #1e293b; /* slate-800 */
+  background: #ffffff;
+}
+.table-grid-strong tbody tr:nth-child(even) td { background: #f8fafc; }
+.table-grid-strong tbody tr:hover td { background: #eef2f7; }
+
+/* Column hover support */
+.col-hover-parent td, .col-hover-parent th { position: relative; }
+.col-hover-parent td:hover, .col-hover-parent th:hover { background: #e2e8f0 !important; }
+.col-hover-parent td:hover::after, .col-hover-parent th:hover::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: rgba(59,130,246,0.08); /* subtle blue */
+  pointer-events: none;
+}
+
+/* Dense mode adjustments for very narrow screens */
+@media (max-width: 520px) {
+  .table-grid-strong { font-size: 0.7rem; }
+  .table-grid-strong thead th { padding: 5px 6px; font-size: 0.58rem; }
+  .table-grid-strong td { padding: 4px 6px; }
+}
+
+@media (max-width: 400px) {
+  .table-grid-strong { font-size: 0.64rem; }
+  .table-grid-strong thead th { font-size: 0.55rem; }
+}
+
+/* Patient Header Summary Table */
+.patient-summary-table {
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.patient-summary-table th,
+.patient-summary-table td {
+  padding: 2px 0 6px 0;
+  vertical-align: top;
+}
+.patient-summary-table th {
+  text-align: left;
+  font-weight: 600;
+  width: 140px; /* consistent label column */
+  font-size: 0.7rem;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #64748b; /* slate-500 */
+  padding-top: 8px;
+}
+.patient-summary-table td {
+  font-weight: 500;
+  color: #0f172a;
+  padding-top: 6px;
+}
+@media (max-width: 520px) {
+  .patient-summary-table th { width: 110px; font-size: 0.62rem; }
+  .patient-summary-table td { font-size: 0.85rem; }
+}
+
+/* Profile mobile spacing helpers */
+@media (max-width: 560px) {
+  .profile-stack-gap-small > * + * { margin-top: 1rem; }
+  .profile-two-col-responsive { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (min-width: 561px) {
+  .profile-two-col-responsive { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+}
+
+/* Fixed bottom nav spacer utility */
+.app-has-fixed-bottom {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+
+/* =============================================
+   Horizontal Emphasis Professional Table
+   Usage: add class .table-horizontal-strong
+   - Thick horizontal rules (1.5px)
+   - Subtle vertical separators (0.5px) via linear-gradient background
+   - Dense compact spacing
+   - Row striping + hover
+   - Column hover highlight (wrap in .col-hover-parent)
+============================================= */
+.table-horizontal-strong {
+  width: 100%;
+  border-collapse: separate; /* allow custom row separators */
+  border-spacing: 0;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  background: #ffffff;
+  position: relative;
+  box-shadow: 0 0 0 1.5px #475569; /* outer frame */
+  border-radius: 10px;
+  overflow: hidden;
+}
+.table-horizontal-strong thead th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+  padding: 7px 10px 6px;
+  position: sticky; top:0; z-index:1;
+}
+.table-horizontal-strong tbody td, .table-horizontal-strong thead th {
+  position: relative;
+}
+/* Horizontal thick rules */
+.table-horizontal-strong tbody tr + tr td { box-shadow: 0 -1.5px 0 0 #475569 inset; }
+/* First body row top border unify */
+.table-horizontal-strong tbody tr:first-child td { box-shadow: 0 -1.5px 0 0 #475569 inset; }
+/* Subtle vertical separators using gradient borders */
+.table-horizontal-strong tbody td:not(:last-child),
+.table-horizontal-strong thead th:not(:last-child) {
+  background-image: linear-gradient(to right, rgba(71,85,105,0.45), rgba(71,85,105,0.45));
+  background-repeat: no-repeat;
+  background-size: 0.5px 70%;
+  background-position: right center;
+}
+.table-horizontal-strong tbody td { padding: 6px 10px; color:#1e293b; }
+.table-horizontal-strong tbody tr:nth-child(even) td { background-color: #f8fafc; }
+.table-horizontal-strong tbody tr:hover td { background-color: #eef2f7; }
+
+/* Column hover (re-use existing pattern) */
+.col-hover-parent.table-horizontal-strong td:hover::after,
+.col-hover-parent.table-horizontal-strong th:hover::after {
+  content:''; position:absolute; inset:0; background: rgba(59,130,246,0.08);
+}
+
+@media (max-width: 560px) {
+  .table-horizontal-strong { font-size: 0.68rem; }
+  .table-horizontal-strong thead th { font-size: 0.55rem; padding: 6px 8px 5px; }
+  .table-horizontal-strong tbody td { padding: 5px 8px; }
+}
+
+/* --------------------------------------------------
+   Reusable Pill Link / Action Buttons
+   Usage: add class .pill-link-button
+   Variants: add .is-outline for outlined style
+-------------------------------------------------- */
+.pill-link-button {
+  --pill-bg: #ffffff;
+  --pill-text: #1d4ed8;
+  --pill-border: #bfdbfe;
+  --pill-bg-hover: #1d4ed8;
+  --pill-text-hover: #ffffff;
+  --pill-border-hover: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.75rem; /* text-xs */
+  font-weight: 600;
+  padding: 0.55rem 1.1rem;
+  border-radius: 9999px;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  border: 1px solid var(--pill-border);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: background .18s ease, color .18s ease, border-color .2s ease, box-shadow .2s ease, transform .18s ease;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+}
+.pill-link-button:hover {
+  background: var(--pill-bg-hover);
+  color: var(--pill-text-hover);
+  border-color: var(--pill-border-hover);
+  box-shadow: 0 4px 10px -2px rgba(59,130,246,0.35), 0 2px 4px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+.pill-link-button:active { transform: translateY(0); }
+.pill-link-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.35), 0 2px 4px rgba(0,0,0,0.08);
+}
+.pill-link-button.is-outline {
+  --pill-bg: #ffffff;
+  --pill-text: #1d4ed8;
+  --pill-border: #1d4ed8;
+  --pill-bg-hover: #1d4ed8;
+  --pill-text-hover: #ffffff;
+  --pill-border-hover: #1d4ed8;
+}
+.pill-link-button .pulse-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 0 0 rgba(37,99,235,0.55);
+  animation: pulseDot 1.6s infinite;
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(37,99,235,0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(37,99,235,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+}
+
+/* Gentle bounce animation for incoming call notifications */
+@keyframes bounceGentle {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+  60% { transform: translateY(-4px); }
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 2s infinite;
+}
