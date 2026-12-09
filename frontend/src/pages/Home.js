@@ -40,6 +40,7 @@ import {
 
 import './HomeDoctors.css';
 import './AIHealthDashboard.css';
+import './AIHealthDashboardRedesigned.css';
 import TransText from '../components/TransText';
 
 
